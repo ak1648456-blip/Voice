@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Voice Generator</title>
+</head>
+<body style="background:black;color:white;text-align:center;font-family:sans-serif;">
+
+<h2>AI Voice Generator 🔥</h2>
+
+<textarea id="text" rows="6" cols="40">
+Yahan apna text likho
+</textarea>
+<br><br>
+
+<button onclick="generateVoice()">Generate Voice</button>
+
+<br><br>
+<audio id="audio" controls></audio>
+
+<br><br>
+<a id="download" style="display:none;" download="voice.mp3">
+  <button>Download</button>
+</a>
+
+<script>
+async function generateVoice() {
+
+  const text = document.getElementById("text").value;
+
+  const response = await fetch("https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "xi-api-key": "sk_62611d8890220f3caef98c68627f6ed63d67dc0460d2db84"
+    },
+    body: JSON.stringify({
+      text: text,
+      model_id: "eleven_multilingual_v2"
+    })
+  });
+
+  if (!response.ok) {
+    alert("Error aa raha hai - API key ya access check karo");
+    return;
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+
+  document.getElementById("audio").src = url;
+
+  const d = document.getElementById("download");
+  d.href = url;
+  d.style.display = "inline";
+}
+</script>
+
+</body>
+</html>
